@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>మోసగాడు గేమ్ - Imposter Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Imposter Game">
+</head>
+<body>
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="version-display">v1.0.0</div>
+            <div class="game-header">
+                <h1 class="game-title">మోసగాడు గేమ్</h1>
+                <p class="game-subtitle">Imposter Game</p>
+            </div>
+            
+            <div class="game-description">
+                <p>మల్టీప్లేయర్ గేమ్ - ఎవరు మోసగాడు అని కనుగొనండి!</p>
+                <p>Multiplayer game - Find out who the imposter is!</p>
+            </div>
+            
+            <div class="language-selector">
+                <label for="language">భాష / Language:</label>
+                <select id="language" class="input-field">
+                    <option value="telugu">తెలుగు (Telugu)</option>
+                    <option value="english">English</option>
+                </select>
+            </div>
+            
+            <div class="player-name-section">
+                <label for="player-name">మీ పేరు / Your Name:</label>
+                <input type="text" id="player-name" class="input-field" placeholder="మీ పేరు రాయండి / Enter your name" maxlength="20">
+            </div>
+            
+            <div class="button-group">
+                <button id="create-room-btn" class="btn btn-primary">
+                    <span class="btn-text">గది సృష్టించండి / Create Room</span>
+                </button>
+                <button id="join-room-btn" class="btn btn-secondary">
+                    <span class="btn-text">గదిలో చేరండి / Join Room</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Join Room Screen -->
+        <div id="join-room-screen" class="screen">
+            <div class="version-display">v1.0.0</div>
+            <div class="screen-header">
+                <button id="back-from-join" class="btn btn-back">← వెనుకకు / Back</button>
+                <h2>గదిలో చేరండి / Join Room</h2>
+            </div>
+            
+            <div class="join-room-form">
+                <label for="room-code">గది కోడ్ / Room Code:</label>
+                <input type="text" id="room-code" class="input-field" placeholder="6-అక్షరాల కోడ్ / 6-letter code" maxlength="6">
+                <button id="join-room-submit" class="btn btn-primary">చేరండి / Join</button>
+            </div>
+            
+            <div id="join-error" class="error-message"></div>
+        </div>
+
+        <!-- Lobby Screen -->
+        <div id="lobby-screen" class="screen">
+            <div class="version-display">v1.0.0</div>
+            <div class="screen-header">
+                <button id="leave-room" class="btn btn-back">వదిలివేయండి / Leave</button>
+                <h2>గది లాబీ / Room Lobby</h2>
+            </div>
+            
+            <div class="room-info">
+                <div class="room-code-display">
+                    <span class="label">గది కోడ్ / Room Code:</span>
+                    <span id="display-room-code" class="room-code"></span>
+                    <button id="copy-code" class="btn btn-small">కాపీ / Copy</button>
+                </div>
+                
+                <div class="host-info">
+                    <span class="label">హోస్ట్ / Host:</span>
+                    <span id="host-name"></span>
+                </div>
+            </div>
+            
+            <div class="players-section">
+                <h3>ఆటగాళ్లు / Players (<span id="player-count">0</span>/10)</h3>
+                <div id="players-list" class="players-list"></div>
+            </div>
+            
+            <div class="lobby-actions">
+                <button id="start-game" class="btn btn-primary" style="display: none;">
+                    గేమ్ మొదలుపెట్టండి / Start Game
+                </button>
+                <div class="waiting-message">
+                    హోస్ట్ గేమ్ మొదలుపెట్టడం వరకు వేచి ఉండండి...
+                    <br>
+                    Waiting for host to start the game...
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="version-display">v1.0.0</div>
+            <div class="game-info">
+                <div class="category-display">
+                    <span class="label">వర్గం / Category:</span>
+                    <span id="game-category" class="category"></span>
+                </div>
+                
+                <div class="round-info">
+                    <span class="label">రౌండ్ / Round:</span>
+                    <span id="current-round">1</span>
+                </div>
+                
+                <!-- Host controls during game -->
+                <div id="host-game-controls" class="host-game-controls" style="display: none;">
+                    <button id="cancel-round" class="btn btn-small btn-secondary">
+                        రద్దు / Cancel Round
+                    </button>
+                </div>
+            </div>
+            
+            <div class="word-display">
+                <div class="word-card" id="word-card">
+                    <div class="word-label">మీ పదం / Your Word:</div>
+                    <div id="player-word" class="word"></div>
+                </div>
+            </div>
+            
+            <div class="imposter-indicator" id="imposter-indicator" style="display: none;">
+                <div class="imposter-message">
+                    మీరు మోసగాడు! / You are the Imposter!
+                    <br>
+                    <small>ఇతరులు ఏమి మాట్లాడుతున్నారో వినండి మరియు వారిని మోసం చేయండి</small>
+                    <br>
+                    <small>Listen to what others are saying and try to blend in</small>
+                </div>
+            </div>
+            
+            <div class="game-instructions">
+                <div class="instruction-card">
+                    <h4>ఎలా ఆడడాలి / How to Play:</h4>
+                    <ul>
+                        <li>అందరూ మీ పదం గురించి మాట్లాడండి (కానీ పదం చెప్పకండి!)</li>
+                        <li>Talk about your word (but don't say the word!)</li>
+                        <li>మోసగాడు ఎవరో కనుగొనండి</li>
+                        <li>Find out who the imposter is</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="game-actions">
+                <div class="discussion-timer" id="discussion-timer" style="display: none;">
+                    <div class="timer-label">చర్చ సమయం / Discussion Time:</div>
+                    <div class="timer-display" id="timer-display">2:00</div>
+                </div>
+                
+                <button id="ready-to-vote" class="btn btn-primary" style="display: none;">
+                    వోట్ చేయడానికి సిద్ధం / Ready to Vote
+                </button>
+                
+                <div id="voting-phase" style="display: none;">
+                    <h4>మోసగాడు ఎవరని అనుకుంటున్నారు? / Who do you think is the imposter?</h4>
+                    <div id="voting-players-list" class="voting-players-list"></div>
+                </div>
+                
+                <div id="game-results" style="display: none;">
+                    <div class="results-card">
+                        <h3 id="results-title">ఫలితాలు / Results</h3>
+                        <div id="results-content"></div>
+                        
+                        <!-- Host controls -->
+                        <div id="host-controls" style="display: none;">
+                            <div class="host-message">
+                                మీరు హోస్ట్! కొత్త రౌండ్ మొదలుపెట్టండి లేదా గేమ్ ముగించండి
+                                <br>
+                                <small>You are the host! Start a new round or end the game</small>
+                            </div>
+                            <div class="button-group">
+                                <button id="next-round" class="btn btn-primary">
+                                    తదుపరి రౌండ్ / Next Round
+                                </button>
+                                <button id="end-game" class="btn btn-secondary">
+                                    గేమ్ ముగించు / End Game
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Non-host message -->
+                        <div id="waiting-for-host" style="display: none;">
+                            <div class="waiting-host-message">
+                                హోస్ట్ కొత్త రౌండ్ మొదలుపెట్టడం వరకు వేచి ఉండండి...
+                                <br>
+                                <small>Waiting for host to start the next round...</small>
+                            </div>
+                            <button id="leave-game" class="btn btn-secondary">
+                                గేమ్ వదిలివేయండి / Leave Game
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="loading-spinner"></div>
+            <div class="loading-message">
+                కనెక్ట్ అవుతోంది... / Connecting...
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="error-modal" class="modal">
+            <div class="modal-content">
+                <h3>లోపం / Error</h3>
+                <p id="error-message"></p>
+                <button id="error-ok" class="btn btn-primary">సరే / OK</button>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content">
+                <h3>విజయం / Success</h3>
+                <p id="success-message"></p>
+                <button id="success-ok" class="btn btn-primary">సరే / OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js?v=1.0.0"></script>
+</body>
+</html>

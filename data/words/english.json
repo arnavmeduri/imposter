@@ -1,0 +1,10 @@
+{
+  "categories": {
+    "Animals": ["Dog", "Cat", "Bear", "Lion", "Fish", "Bird", "Elephant", "Horse"],
+    "Food": ["Rice", "Bread", "Curry", "Fruit", "Vegetables", "Candy", "Tea", "Coffee"],
+    "Professions": ["Doctor", "Teacher", "Engineer", "Farmer", "Cook", "Driver", "Nurse", "Police"],
+    "Sports": ["Cricket", "Football", "Tennis", "Badminton", "Kabaddi", "Hockey", "Volleyball", "Basketball"],
+    "Colors": ["Red", "Blue", "Green", "Yellow", "Black", "White", "Pink", "Orange"]
+  }
+}
+
